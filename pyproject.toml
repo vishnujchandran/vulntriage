@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vulntriage"
+version = "0.1.0"
+description = "Normalize, deduplicate, and prioritize vulnerability scan findings"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "vishnujchandran" }]
+keywords = ["security", "bugbounty", "recon", "triage", "nuclei"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+]
+dependencies = []
+
+[project.scripts]
+vulntriage = "vulntriage.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["vulntriage*"]
